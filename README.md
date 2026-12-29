@@ -1,10 +1,8 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/freefall-logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/freefall-logo-light.png">
-    <img src="assets/freefall-logo-light.png" alt="Freefall" width="320">
-  </picture>
-</h1>
+# <img src="assets/readme/icon.svg" width="36" alt="Freefall icon"> Freefall · Windows preview fork
+
+Freefall turns spoken requests and screen context into desktop actions. This fork follows [the upstream Freefall project](https://github.com/walidboulanouar/freefall). Windows and Linux support are in preview.
+
+<img src="assets/readme/hero.svg" width="100%" alt="A voice waveform, a safety gate and a cursor illustrate the path from speech to action.">
 
 <p align="center">
   <a href="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml"><img src="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -14,13 +12,23 @@
   <img src="https://img.shields.io/badge/Linux-preview-555555" alt="Linux preview">
 </p>
 
-<p align="center"><b>The #1 open-source alternative to OpenAI Skydive. Talk, it clicks.</b></p>
+## Choose your starting point
+
+| Platform | First step |
+| --- | --- |
+| Windows preview | Check the [upstream releases](https://github.com/walidboulanouar/freefall/releases) for the unsigned MSI |
+| Linux preview | Use the x86_64 AppImage and follow the terminal instructions below |
+| macOS | Use the menu-bar app on Apple silicon with macOS 14 or later |
+
+**Before starting a live session**, read [what leaves your computer](#what-leaves-your-computer) and the [safety controls](#safety). Press **Esc twice** within one second to stop. Mouse or keyboard input pauses the agent.
+
+[Install](#install) · [Command line](#command-line) · [Model options](#use-any-model) · [FAQ](#faq)
+
+The upstream demonstration shows how a spoken request becomes a cursor action. The native macOS app and preview clients have different interfaces.
 
 <p align="center">
   <img src="assets/freefall-hook-talk-small.gif" alt="Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on screen and does it." width="420">
 </p>
-
-Freefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
 
 ## Install
 
@@ -30,17 +38,7 @@ Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or l
   <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg"><img src="https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download Freefall for macOS (DMG)"></a>
 </p>
 
-<p align="center">
-  <sub>Special thanks to</sub><br>
-  <a href="https://looot.ai/?utm_source=freefall&utm_medium=readme&utm_campaign=sponsor&utm_content=readme-top">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/looot-banner-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/looot-banner-light.png">
-      <img src="assets/sponsors/looot-banner-light.png" width="640" alt="looot: Give your agent a wallet. 4,500+ APIs to spend it on. Start with $2 free.">
-    </picture>
-  </a><br>
-  <a href="https://github.com/loootai/looot">Star looot on GitHub</a>
-</p>
+Upstream sponsor acknowledgement · [looot](https://github.com/loootai/looot)
 
 One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
 
@@ -136,6 +134,41 @@ flowchart LR
     M -->|fresh frames| S
     U[You: Esc twice,<br/>mouse or keyboard] -.->|stop or pause| E
 ```
+
+## What leaves your computer
+
+While Freefall runs, it streams your screen to the model you pick, like other screen agents. The first time, one screen says so before any frame is sent: "Freefall sends your screen, your voice and the text of the app you are using to <provider>, while it is running." You accept it once. While it is connected, the menu bar shows what goes where: "Screen → OpenAI" while it works for you, "Shared with OpenAI when you ask" while idle, and "OpenRouter (Google model)" when a router passes your request on.
+
+The Windows and Linux previews do the same in the terminal. A run with `--text` prints the hosted services the brain reports and waits for Enter before the first frame; `--yes` accepts on the command line. The answer is kept in `~/.freefall/client-consent.json`, and a run that names a service you have not accepted asks again. A run without `--text` only checks the connection and sends no frame. `--fake` sends a test image, never your screen, and does not ask.
+
+| What | Whole screen (default) | Private mode (one app) |
+|---|---|---|
+| Screen frames | Every window on the display you use | That app's windows only, the rest black |
+| Voice | While you hold the talk shortcut (⌃Space by default), or always while Live is on | Same |
+| Accessibility text | The app being acted on; never password fields | That app only; never password fields |
+
+| Who gets it | What | How often |
+|---|---|---|
+| Your model (OpenRouter, OpenAI, Anthropic, Google, DeepSeek) | Newest frame, task, accessibility text, your notes for the app in use | Once per planning turn |
+| Live model (Google by default, or OpenAI) | Voice and screen | While Live is on: about 1 frame a second while you talk |
+| DeepSeek, if it is your model, no OpenAI key is saved and no speech model on this Mac is selected | Push-to-talk audio | Per push to talk |
+| OpenAI, if its key is saved | Push-to-talk audio, unless a speech model on this Mac is selected; the action and frame for the safety check | Per push to talk; per click or typed text |
+
+A local model keeps it all on your Mac. Settings > Privacy switches between the whole screen and Private mode.
+
+## Safety
+
+Freefall acts for you and stays out of your way, and you can always stop it:
+
+- **Background by default in the app.** It acts in your apps while your pointer stays put. Dry-run (plans, posts nothing) and Drive (real mouse and keyboard, its own opt-in in Settings) are one click away. The command line stays dry-run unless you pass `--live` and confirm.
+- **Asks only before what you cannot undo.** Sending a message or email, deleting, purchases and payments, and entering credentials ask first, and so do quitting an app and closing a window or tab. Settings > Safety turns these confirmations off; quitting an app and closing a window or tab still ask.
+- **Esc twice stops everything.** Press it twice within one second; held keys are released. `--live` refuses to start if it cannot listen for this.
+- **Your input wins.** In the CLI and in the app's Drive and Dry-run modes, moving the mouse or typing stops the agent. In Background mode you keep working in other apps while it acts, and Esc twice still stops it. With a gamepad, head pointer or other assistive pointer, set Settings > Safety > Pointer tolerance to Assistive: pointer drift no longer counts as taking over, while a deliberate move, a click or a key still does.
+- **Passwords stay out.** Password and secure field values are never read or sent.
+- **No telemetry.** Timing logs stay on your machine under `runs/`. Frames go only to the model providers you choose; use a local model if that is not acceptable.
+- **MCP stays local.** HTTP binds to `127.0.0.1` and requires a bearer token. Anyone with the token can use the same brain and see screen images. Share it only with trusted clients.
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## Features
 
@@ -493,41 +526,6 @@ Coordinates are screenshot pixels; the executor maps them to screen points. When
 
 For models that use a 0–1000 grid, Guide scales each point of a pen or marker stroke to the screenshot. It clips the bounds of boxes, highlights, ellipses and eraser marks to the frame. If both ends of a line or arrow land on one pixel, Guide rejects it.
 
-## What leaves your computer
-
-While Freefall runs, it streams your screen to the model you pick, like other screen agents. The first time, one screen says so before any frame is sent: "Freefall sends your screen, your voice and the text of the app you are using to <provider>, while it is running." You accept it once. While it is connected, the menu bar shows what goes where: "Screen → OpenAI" while it works for you, "Shared with OpenAI when you ask" while idle, and "OpenRouter (Google model)" when a router passes your request on.
-
-The Windows and Linux previews do the same in the terminal. A run with `--text` prints the hosted services the brain reports and waits for Enter before the first frame; `--yes` accepts on the command line. The answer is kept in `~/.freefall/client-consent.json`, and a run that names a service you have not accepted asks again. A run without `--text` only checks the connection and sends no frame. `--fake` sends a test image, never your screen, and does not ask.
-
-| What | Whole screen (default) | Private mode (one app) |
-|---|---|---|
-| Screen frames | Every window on the display you use | That app's windows only, the rest black |
-| Voice | While you hold the talk shortcut (⌃Space by default), or always while Live is on | Same |
-| Accessibility text | The app being acted on; never password fields | That app only; never password fields |
-
-| Who gets it | What | How often |
-|---|---|---|
-| Your model (OpenRouter, OpenAI, Anthropic, Google, DeepSeek) | Newest frame, task, accessibility text, your notes for the app in use | Once per planning turn |
-| Live model (Google by default, or OpenAI) | Voice and screen | While Live is on: about 1 frame a second while you talk |
-| DeepSeek, if it is your model, no OpenAI key is saved and no speech model on this Mac is selected | Push-to-talk audio | Per push to talk |
-| OpenAI, if its key is saved | Push-to-talk audio, unless a speech model on this Mac is selected; the action and frame for the safety check | Per push to talk; per click or typed text |
-
-A local model keeps it all on your Mac. Settings > Privacy switches between the whole screen and Private mode.
-
-## Safety
-
-Freefall acts for you and stays out of your way, and you can always stop it:
-
-- **Background by default in the app.** It acts in your apps while your pointer stays put. Dry-run (plans, posts nothing) and Drive (real mouse and keyboard, its own opt-in in Settings) are one click away. The command line stays dry-run unless you pass `--live` and confirm.
-- **Asks only before what you cannot undo.** Sending a message or email, deleting, purchases and payments, and entering credentials ask first, and so do quitting an app and closing a window or tab. Settings > Safety turns these confirmations off; quitting an app and closing a window or tab still ask.
-- **Esc twice stops everything.** Press it twice within one second; held keys are released. `--live` refuses to start if it cannot listen for this.
-- **Your input wins.** In the CLI and in the app's Drive and Dry-run modes, moving the mouse or typing stops the agent. In Background mode you keep working in other apps while it acts, and Esc twice still stops it. With a gamepad, head pointer or other assistive pointer, set Settings > Safety > Pointer tolerance to Assistive: pointer drift no longer counts as taking over, while a deliberate move, a click or a key still does.
-- **Passwords stay out.** Password and secure field values are never read or sent.
-- **No telemetry.** Timing logs stay on your machine under `runs/`. Frames go only to the model providers you choose; use a local model if that is not acceptable.
-- **MCP stays local.** HTTP binds to `127.0.0.1` and requires a bearer token. Anyone with the token can use the same brain and see screen images. Share it only with trusted clients.
-
-Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
-
 ## FAQ
 
 **Do I need an API key?** Not to try it: the Demo model is scripted and runs offline, and a local model through Ollama needs no key. For real work, one OpenRouter key gives you most models; OpenAI, Anthropic and Gemini keys work directly.
@@ -579,3 +577,9 @@ make test                     # Python tests, then Swift tests (CI runs the same
 MIT. See [LICENSE](LICENSE).
 
 The optional pointer lane talks to [Dexter-1 0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) by Steelman Labs, whose model and [server code](https://github.com/Steelman-Labs/dexter) are licensed under Apache 2.0. Neither is bundled; you run the server yourself.
+
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/freefall-logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/freefall-logo-light.png">
+    <img src="assets/freefall-logo-light.png" alt="Freefall" width="180">
+  </picture>

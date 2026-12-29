@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+<title>Freefall · A voice waveform, a safety gate and a cursor illustrate the path from speech to action.</title>
+<rect x="0" y="0" width="1200" height="340" rx="0" fill="#F1F1FA"/>
+<g transform="translate(51 57)"><rect x="0" y="0" width="80" height="80" rx="18" fill="#5649A5"/><path d="M16 14L62 41L42 45L32 64ZM52 16V26M59 29L67 23" stroke="#F1F1FA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="49" y="244" text-anchor="start" fill="#1A1931" font-family="Arial, sans-serif" font-size="110" font-weight="600">Freefall</text><text x="157" y="108" text-anchor="start" fill="#504D73" font-family="Arial, sans-serif" font-size="28" font-weight="600">VOICE + SCREEN</text>
+<rect x="551" y="141.0" width="8" height="22" rx="4" fill="#5649A5"/>
+<rect x="566" y="128.5" width="8" height="47" rx="4" fill="#5649A5"/>
+<rect x="581" y="111.0" width="8" height="82" rx="4" fill="#5649A5"/>
+<rect x="596" y="124.5" width="8" height="55" rx="4" fill="#5649A5"/>
+<rect x="611" y="99.5" width="8" height="105" rx="4" fill="#5649A5"/>
+<rect x="626" y="136.0" width="8" height="32" rx="4" fill="#5649A5"/>
+<rect x="641" y="143.0" width="8" height="18" rx="4" fill="#5649A5"/>
+<path d="M673 150H760M885 150H982" stroke="#504D73" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M821 93L866 111V154Q864 189 821 212Q778 189 776 154V111Z" stroke="#5649A5" stroke-width="5" fill="#D2CCFF" stroke-linecap="round" stroke-linejoin="round"/><path d="M800 149L814 165L844 132" stroke="#5649A5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1010 96L1105 160L1064 165L1041 204Z" stroke="#1A1931" stroke-width="5" fill="#1A1931" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="602" y="265" text-anchor="middle" fill="#504D73" font-family="Arial, sans-serif" font-size="27" font-weight="600">Voice</text>
+<text x="821" y="265" text-anchor="middle" fill="#504D73" font-family="Arial, sans-serif" font-size="27" font-weight="600">Safety gate</text>
+<text x="1052" y="265" text-anchor="middle" fill="#504D73" font-family="Arial, sans-serif" font-size="27" font-weight="600">Action</text>
+</svg>
